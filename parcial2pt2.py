@@ -5,6 +5,7 @@ class Pedido:
 
     def cargar_pedidos(self):
         pass
+
 class AgregrarPedido:
     pedidos={}
     def __init__(self, nombre_cliente, producto, cantidad, prioridad):
@@ -19,8 +20,14 @@ class AgregrarPedido:
             "prioridad":prioridad
         }
 
-
-
+class Mostrar:
+    @staticmethod
+    def mostrar_pedidos(pedidos):
+        for nombre_cliente,pedido in AgregrarPedido.pedidos.items():
+            print(nombre_cliente)
+            print(f"Producto:{pedido["producto"]}")
+            print(f"Cantidad:{pedido["cantidad"]}")
+            print(f"Prioridad:{pedido["prioridad"]}")
 
 pedido = Pedido()
 opcion=0
@@ -39,9 +46,12 @@ while opcion!=3:
                     prioridad=input("Seleccione una prioridad (1. Urgente) (2. Normal)")
                     if prioridad=="1":
                         prioridad="Urgente"
+                        AgregrarPedido=(nombre_cliente, producto, cantidad, prioridad)
                     elif prioridad=="2":
                         prioridad="Normal"
-
+                        AgregrarPedido = (nombre_cliente, producto, cantidad, prioridad)
+                case 2:
+                    Mostrar.mostrar_pedidos()
         else:
             print("Opcion no valida")
     except ValueError:
